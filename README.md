@@ -1,13 +1,8 @@
-# Code and Output Snapshot — *The Long Shadow: Childhood Poverty and the Returns to Education*
+# `kvpara` — Parametric Klein–Vella Control Function Estimation for Stata
 
-This repository accompanies the manuscript *The Long Shadow: Childhood Poverty and the Returns to Education*. It contains:
+This repository provides the **Stata package `kvpara`** used in the manuscript currently under double-blind peer review. The package implements the parametric Klein–Vella control function estimator following Klein and Vella (2010) with the variance specification of Farré, Klein, and Vella (2013).
 
-1. The **custom Stata package `kvpara`** that implements the parametric Klein–Vella control function estimator used in the paper.
-2. The **production output** (tables and figures) referenced in the manuscript and its appendix.
-
-**Note on anonymization.** This repository is provided to support double-blind peer review. Author names, affiliations, contact details, and project URLs have been withheld throughout. They will be restored upon acceptance.
-
-The Stata do-files that reproduce the output from the IFLS source data are not included in this snapshot. They will be released alongside the published version of the paper.
+**Note on anonymization.** This repository is provided to support double-blind peer review. Author names, affiliations, contact details, and links to author-identifying resources have been withheld throughout. They will be restored upon acceptance.
 
 ---
 
@@ -17,52 +12,37 @@ The Stata do-files that reproduce the output from the IFLS source data are not i
 .
 ├── README.md
 ├── LICENSE
-├── packages/
-│   └── kvpara/                       # Custom Stata package
-│       ├── kvpara.ado                # Main program
-│       ├── kvpara.sthlp              # Stata help file
-│       ├── kvpara_documentation.pdf  # Method documentation with worked examples
-│       ├── README.md                 # Package README
-│       └── LICENSE                   # MIT
-└── output/
-    ├── tables/                       # 15 .tex tables referenced in the paper
-    └── figures/                      # 5 figures (PDF + PNG)
+└── packages/
+    └── kvpara/
+        ├── kvpara.ado                # Main program
+        ├── kvpara.sthlp              # Stata help file
+        ├── kvpara_documentation.pdf  # Method documentation with worked examples
+        ├── README.md                 # Package README
+        └── LICENSE                   # MIT
 ```
 
-### Tables included (15)
-
-All tables referenced by `\input{...}` in the manuscript:
-
-- `tab1_main_results_v2.tex`, `tab1_main_results_full.tex` — Table 1 (main results)
-- `tab2_robust_hetfunc.tex` — Robustness: heteroskedasticity functions
-- `tab3_nonlinear.tex` — Robustness: nonlinear returns
-- `tab4_robust_depvar.tex` — Robustness: dependent-variable treatment
-- `tab5_robust_povline.tex` — Robustness: poverty-line definition
-- `tabA6_first_stage.tex` — First-stage diagnostics
-- `tabA7_two_cf.tex` — Two control functions
-- `tabA8_het_sv.tex`, `tabA9_het_su.tex` — Heteroskedasticity function estimates
-- `tab_sample_flow.tex`, `tab_baseline_summary_v2.tex` — Sample construction
-- `tab_attrition_baseline.tex` — Attrition diagnostics
-- `tab_appendix_2535_b500.tex` — Age 25–35 robustness (B = 500)
-- `tab_selfemp_selection.tex` — Self-employment selection
-
-### Figures included (5, PDF + PNG)
-
-- `fig_educ_wage_by_years` — Figure 1: Mean log hourly wage by years of schooling
-- `fig_raven_vhat_byeduc` — Raven's z-scores against education residuals
-- `fig_numeracy_interaction_panel` — Numeracy returns interaction
-- `fig_earlylife_poverty_gaps` — Early-life poverty gaps
-- `fig_labormarket_swapped` — Labor market outcomes
+The companion manuscript's tables and figures are reproduced in the submitted PDF and are not included here; they will be released alongside the published version of the paper.
 
 ---
 
-## About `kvpara`
+## What `kvpara` does
 
-`kvpara` is a Stata implementation of the parametric Klein–Vella (2010) control function estimator, following the variance specification of Farré, Klein, and Vella (2013). It estimates linear models with one or more endogenous regressors when no credible instrument is available; identification comes from conditional heteroskedasticity in the first-stage residuals.
+`kvpara` estimates linear models with one or more endogenous regressors when no credible instrument is available. Identification comes from conditional heteroskedasticity in the first-stage residuals rather than an exclusion restriction.
 
-See `packages/kvpara/README.md` for installation and quick-start instructions, and `packages/kvpara/kvpara_documentation.pdf` for the full method documentation.
+It is appropriate when:
 
-### Installation (for reviewers)
+- You have an endogenous regressor (for example, years of schooling in a wage equation).
+- You cannot find a credible instrument satisfying the exclusion restriction.
+- The first-stage residual variance varies meaningfully across observable cells of your data (testable via Breusch–Pagan / White).
+- You are willing to assume the correlation between the structural errors is constant conditional on observables.
+
+Compared to instrumental variables, `kvpara` trades the exclusion restriction for a restriction on the second moments of the error structure. Compared to OLS, it absorbs the correlated component of the unobservables through a control function term whose form is identified by the heteroskedasticity.
+
+See `packages/kvpara/README.md` for installation, quick-start, and the option reference, and `packages/kvpara/kvpara_documentation.pdf` for the full method derivation and worked examples.
+
+---
+
+## Installation (for reviewers)
 
 ```stata
 * From a local checkout of this repository:
@@ -73,19 +53,9 @@ Or copy the contents of `packages/kvpara/` into your Stata personal ado director
 
 ---
 
-## Data
-
-The empirical analysis in the paper uses the **Indonesia Family Life Survey (IFLS)**, waves 1–5 (1993–2014). IFLS data are publicly available from RAND upon free registration:
-
-<https://www.rand.org/well-being/social-and-behavioral-policy/data/FLS/IFLS.html>
-
-The raw IFLS data are *not* included in this repository (RAND license terms preclude redistribution).
-
----
-
 ## License
 
-The code and documentation in this repository are released under the **MIT License**; see `LICENSE` for details. IFLS data are governed by RAND's data use agreement.
+Released under the **MIT License**; see `LICENSE` for details.
 
 ---
 

@@ -25,3 +25,6 @@ desktop.ini
 *.dta
 *.csv
 *.xlsx
+
+# Output (tables and figures excluded from this snapshot)
+output/
