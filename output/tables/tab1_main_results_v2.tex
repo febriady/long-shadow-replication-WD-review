@@ -1,0 +1,19 @@
+\begin{tabular}{l*{8}{c}}
+\toprule
+& \multicolumn{4}{c}{OLS} & \multicolumn{4}{c}{Klein-Vella} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+& All & Non-poor & Poor & Diff & All & Non-poor & Poor & Diff \\[1mm]
+\midrule
+Years of schooling  &       0.080\sym{***}&       0.088\sym{***}&       0.058\sym{***}&       0.029\sym{***}&       0.042\sym{***}&       0.068\sym{***}&       0.015\sym{**} &       0.053\sym{***}\\
+                    &     (0.003)         &     (0.005)         &     (0.005)         &     (0.007)         &     (0.008)         &     (0.007)         &     (0.007)         &     (0.010)         \\
+\addlinespace
+$(S_u/S_v) \cdot \hat{v}$&                     &                     &                     &                     &       0.183\sym{***}&       0.077\sym{**} &       0.230\sym{***}&      -0.153\sym{***}\\
+                    &                     &                     &                     &                     &     (0.037)         &     (0.034)         &     (0.036)         &     (0.049)         \\
+\midrule
+Observations        &       5,939         &       2,708         &       3,231         &                     &       5,939         &       2,708         &       3,231         &                     \\
+\addlinespace[2mm] \textit{Heteroskedasticity Tests (p-values):} \\ \quad BP test (wage)&                     &                     &                     &                     &       0.000         &       0.000         &       0.000         &                     \\
+\quad BP test (educ)&                     &                     &                     &                     &       0.000         &       0.000         &       0.000         &                     \\
+\quad White test (wage)&                     &                     &                     &                     &       0.000         &       0.024         &       0.000         &                     \\
+\quad White test (educ)&                     &                     &                     &                     &       0.000         &       0.000         &       0.000         &                     \\
+\bottomrule
+\end{tabular}
